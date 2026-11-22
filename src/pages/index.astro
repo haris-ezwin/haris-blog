@@ -25,7 +25,11 @@ const coverDate = (date: Date) => new Intl.DateTimeFormat("en-GB", {
     </header>
     <section aria-label="Latest writing" class="post-grid">
       {posts.map((post, index) => {
-        const cover = firstMarkdownImage(post.body);
+        const cover = firstMarkdownImage(post.body) ?? (
+          post.data.socialImage
+            ? { src: post.data.socialImage, alt: post.data.socialImageAlt ?? "" }
+            : null
+        );
         return (
           <a class="post-card" href={`/blog/${post.id}`}>
             <div class:list={["cover", `cover-${index % 4}`, { "type-cover": !cover }]}>

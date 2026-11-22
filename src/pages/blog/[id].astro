@@ -171,6 +171,22 @@ const pub = new Date(entry.data.pubDate);
     border: 1px solid var(--led-rule);
   }
 
+  .prose :global(figure) {
+    margin: 32px 0;
+  }
+
+  .prose :global(figure > img) {
+    margin: 0;
+  }
+
+  .prose :global(figcaption) {
+    margin-top: 8px;
+    font-family: var(--led-sans);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--led-muted);
+  }
+
   .prose :global(em) {
     font-style: italic;
   }
